@@ -30,8 +30,13 @@ import { changedFields } from "../lib/changeLog";
 import { formatDayMonth, formatFlightNumber } from "../lib/format";
 import { caa20261111 } from "../data/timetables/caa-2026-11-11";
 import { caa20261116 } from "../data/timetables/caa-2026-11-16";
+import { aircongo20261215 } from "../data/timetables/aircongo-2026-12-15";
 
-const TIMETABLES: Record<string, Timetable> = { "caa-2026-11-11": caa20261111, "caa-2026-11-16": caa20261116 };
+const TIMETABLES: Record<string, Timetable> = {
+  "caa-2026-11-11": caa20261111,
+  "caa-2026-11-16": caa20261116,
+  "aircongo-2026-12-15": aircongo20261215,
+};
 
 const args = process.argv.slice(2);
 const name = args.find((a) => !a.startsWith("--"));
