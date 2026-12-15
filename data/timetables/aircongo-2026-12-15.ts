@@ -5,7 +5,7 @@
  * April 2025, which is out of date.
  *
  * How it was read (owner, 2026-12-15: a small, slow set of checks on popular routes): one search per
- * direction for Friday 18 Dec and one for Friday 8 Jan (34 searches in all). Each shows that day's flights and, for the
+ * direction for Friday 18 Dec and one for Friday 8 Jan (53 searches in all). Each shows that day's flights and, for the
  * three days before and after, the cheapest itinerary per day, with flight numbers, local times,
  * intermediate stops and aircraft. A day is entered here when an Air Congo flight shows on it; the
  * weekdays repeat over the window. Kinshasa ↔ Lubumbashi was also read day by day on 17 and 18 Dec.
@@ -19,7 +19,10 @@
  * - ET82 Kinshasa 18:00 → Lubumbashi 21:30 (seen Saturday 9 Jan) and ET83 Lubumbashi 08:00 →
  *   Kinshasa 09:30 (Sunday 10 and Wednesday 13 Jan): seen in January only, days not clear.
  * - Days a route showed nothing may still have a flight that was sold out or not the cheapest.
- * - Air Congo's other routes (Gemena, Muanda, Kisangani ↔ Kindu) were not read.
+ * - Kisangani ↔ Kindu and Kananga ↔ Kalemie: no Air Congo flight in either week, only connections
+ *   through Kinshasa or Lubumbashi. Kinshasa ↔ Muanda was not read.
+ * - ET87 Kananga → Lubumbashi was seen on Tuesday 5 and Thursday 7 Jan only; entered on Tuesdays and
+ *   Thursdays from 15 Dec as the return of ET86.
  */
 import type { Weekday } from "../../lib/generated/prisma/client";
 import type { Timetable } from "../../lib/timetable";
@@ -40,7 +43,7 @@ const rows: [Weekday[], string, string, string, string, string, string][] = [
 
   // Kinshasa → Mbuji-Mayi → Lubumbashi, and back
   [["MON", "WED", "FRI"], "ET66", "FIH", "MJM", "09:00", "11:45", B738],
-  [["MON", "WED", "FRI"], "ET66", "MJM", "FBM", "12:30", "13:55", B738],
+  [["MON", "FRI"], "ET66", "MJM", "FBM", "12:30", "13:55", B738], // Wednesday: back to Kinshasa as ET67
   [["MON", "FRI"], "ET67", "FBM", "MJM", "14:40", "16:00", B738],
   [["MON", "FRI"], "ET67", "MJM", "FIH", "16:40", "17:00", B738],
   [["WED"], "ET67", "MJM", "FIH", "12:30", "13:10", B738],
@@ -61,6 +64,11 @@ const rows: [Weekday[], string, string, string, string, string, string][] = [
   [["TUE", "THU"], "ET77", "KGA", "FIH", "17:30", "18:00", B738],
   [["SUN"], "ET77", "KGA", "FIH", "12:30", "13:00", B738],
   [["TUE", "THU"], "ET86", "FBM", "KGA", "08:30", "10:50", ATR],
+  [["TUE", "THU"], "ET87", "KGA", "FBM", "11:15", "13:35", ATR],
+
+  // Kinshasa ↔ Gemena
+  [["TUE", "THU", "SAT"], "ET72", "FIH", "GMA", "09:00", "10:50", B738],
+  [["TUE", "THU", "SAT"], "ET73", "GMA", "FIH", "11:30", "13:20", B738],
 
   // Kinshasa ↔ Mbandaka
   [["WED"], "ET80", "FIH", "MDK", "14:00", "15:20", B738],
